@@ -1,0 +1,22 @@
+# Test profile: H2 in MySQL compatibility mode so the Spring context loads and
+# Flyway applies V1 without a running MariaDB. Used by @ActiveProfiles("test")
+# integration tests. The CORS + security wiring under test is datasource-agnostic.
+spring:
+  datasource:
+    url: jdbc:h2:mem:elbuentaco;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: true
+app:
+  cors:
+    allowed-origins: "http://localhost:5173,https://app.elbuentaco.mx"
