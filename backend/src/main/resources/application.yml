@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/elbuentaco
+    username: ${DB_USER:elbuentaco}
+    password: ${DB_PASS:elbuentaco}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    hibernate:
+      ddl-auto: validate                    # D-9: Flyway owns the schema
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+  flyway:
+    enabled: true
+  threads:
+    virtual:
+      enabled: true                         # D-10: Java 21 virtual threads
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-me}
+    access-ttl: 900
+    refresh-ttl: 1209600
+  cors:
+    allowed-origins: "http://localhost:5173,https://app.elbuentaco.mx"

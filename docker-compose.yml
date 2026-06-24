@@ -1,0 +1,28 @@
+# Dev-minimal compose: MariaDB 11.4 only.
+# Backend runs on the host via `mvn spring-boot:run`; frontend via `npm run dev` (HMR).
+# TLS reverse proxy, nginx/traefik, and backend container are Fase 5 endurecimiento.
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: elbuentaco-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: elbuentaco
+      MARIADB_USER: ${DB_USER:-elbuentaco}
+      MARIADB_PASSWORD: ${DB_PASS:-elbuentaco}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-root}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mariadb_data:

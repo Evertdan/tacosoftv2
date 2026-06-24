@@ -1,3 +1,47 @@
 # Local environment / agent tooling
 .claude/settings.local.json
 .atl/*.cache.json
+
+# ───── Java / Maven ─────
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# ───── Node / Frontend ─────
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+# tsc -b project-references emit for vite.config (build-only, not source)
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# ───── Capacitor Android build outputs ─────
+frontend/android/app/build/
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/captures/
+frontend/android/local.properties
+
+# ───── IDE ─────
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ───── Env / Secrets ─────
+.env
+.env.*
+!.env.example
+
+# ───── OS / Misc ─────
+.DS_Store
+Thumbs.db
+*.log

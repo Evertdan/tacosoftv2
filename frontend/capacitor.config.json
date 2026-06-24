@@ -1,0 +1,16 @@
+{
+  "appId": "ai.ccsoft.elbuentaco",
+  "appName": "El Buen Taco",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorThermalPrinter": {},
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Buscando impresora..."
+      }
+    }
+  }
+}
