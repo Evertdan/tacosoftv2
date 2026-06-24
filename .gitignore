@@ -1,0 +1,3 @@
+# Local environment / agent tooling
+.claude/settings.local.json
+.atl/*.cache.json
