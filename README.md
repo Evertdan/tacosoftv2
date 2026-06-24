@@ -2,7 +2,7 @@
 
 Tacos de Guisado point-of-sale: Spring Boot 3.5.11 backend (Java 21), Vite + React 18 frontend, MariaDB 11.4, Capacitor 6 (Android).
 
-This is the **Phase 0** foundation: the repo compiles, boots, persists the 22-product menu, exposes `/actuator/health`, and renders the brand splash. No business capabilities are delivered yet (auth, capture, billing, sync land in Fases 1-4).
+This is the **Phase 0** foundation: the repo compiles, boots, persists the 21-product menu, exposes `/actuator/health`, and renders the brand splash. No business capabilities are delivered yet (auth, capture, billing, sync land in Fases 1-4).
 
 ## Pinned versions
 
@@ -39,7 +39,7 @@ Smoke checks:
 ```bash
 curl -s http://localhost:8080/actuator/health          # {"status":"UP"}
 docker compose exec mariadb mariadb -uelbuentaco -pelbuentaco elbuentaco \
-  -e "SELECT COUNT(*) FROM products;"                  # 22
+  -e "SELECT COUNT(*) FROM products;"                  # 21
 ```
 
 ## Brand

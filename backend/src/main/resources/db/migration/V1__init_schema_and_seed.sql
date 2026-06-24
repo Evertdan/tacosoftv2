@@ -149,7 +149,7 @@ CREATE TABLE audit_log (
   INDEX idx_audit_action (action)
 ) ENGINE=InnoDB;
 
--- ─────────────── Seed: catálogo (22 productos) §6.4 ───────────────
+-- ─────────────── Seed: catálogo (21 productos) §6.4 ───────────────
 INSERT INTO products (name, price, category, sort_order) VALUES
   -- Tacos de guisado
   ('Tacos de guisado',       25.00,'GUISADO',1),

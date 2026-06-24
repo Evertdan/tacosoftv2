@@ -9,8 +9,8 @@ export function App() {
       <h1 className="text-brand-orange text-5xl font-extrabold tracking-tight">
         EL BUEN TACO
       </h1>
-      <p className="text-xl text-textMuted">Tacos de Guisado</p>
-      <small className="mt-8 text-sm text-textMuted">
+      <p className="text-xl text-text-muted">Tacos de Guisado</p>
+      <small className="mt-8 text-sm text-text-muted">
         Fase 0 — setup OK
       </small>
     </main>

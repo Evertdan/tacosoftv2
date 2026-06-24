@@ -3,9 +3,9 @@
 // inline styles) can read the same palette programmatically.
 
 export const brand = {
-  brandOrange: '#FF741F',
-  brandBlack: '#1A1A1A',
-  brandWhite: '#FFFFFF',
+  'brand-orange': '#FF741F',
+  'brand-black': '#1A1A1A',
+  'brand-white': '#FFFFFF',
   orange: {
     50: '#FFF3EB',
     300: '#FFA866',
@@ -15,10 +15,10 @@ export const brand = {
   },
   bg: '#FAF7F4',
   surface: '#FFFFFF',
-  surface2: '#F2EEE9',
+  'surface-2': '#F2EEE9',
   border: '#E3DCD3',
   text: '#1A1A1A',
-  textMuted: '#6B6259',
+  'text-muted': '#6B6259',
   state: {
     success: '#2E9E5B',
     warning: '#E0A82E',
